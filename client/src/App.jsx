@@ -15,16 +15,16 @@ const App = () => {
   return (
     <div>
       <Routes>
-        <Route path="/" element={<RootLayout/>}>
-          <Route index element={<Home/>}/>
-          <Route path="/about" element={<About/>}/>
-          <Route path="/contact" element={<Contact/>}/>
-          <Route path="/add-to-cart" element={<AddToCart/>}/>
-          <Route path="/privacy-policy" element={<PrivacyPolicy/>}/>
-          <Route path="/reviews" element={<Reviews/>}/>
-          <Route path="/shop" element={<Shop/>}/>
-          <Route path="/terms-conditions" element={<TermConditions/>}/>
-          <Route path="/faqs" element={<Faqs/>}/>
+        <Route path="/" element={<RootLayout />}>
+          <Route index element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/add-to-cart" element={<AddToCart />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="/reviews" element={<Reviews />} />
+          <Route path="/shop" element={<Shop />} />
+          <Route path="/terms-conditions" element={<TermConditions />} />
+          <Route path="/faqs" element={<Faqs />} />
         </Route>
       </Routes>
     </div>

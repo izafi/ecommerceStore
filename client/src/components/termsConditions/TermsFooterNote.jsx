@@ -1,19 +1,26 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
+import { motion } from 'framer-motion'
 
 const TermsFooterNote = () => {
   return (
-    <div className="mt-10 p-6 bg-[#F5F2EB] border border-stone-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.6, ease: 'easeOut' }}
+      className="mt-10 p-6 bg-[#F5F2EB] border border-stone-200 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xs"
+    >
       <p className="text-xs text-stone-600">
         Questions regarding these terms or wholesale inquiries?
       </p>
       <Link
         to="/contact"
-        className="text-xs uppercase tracking-[0.18em] text-[#1C1917] font-semibold border-b border-[#1C1917] pb-0.5 hover:text-[#B45309] hover:border-[#B45309] transition-colors"
+        className="relative inline-block text-xs uppercase tracking-[0.18em] text-[#1C1917] font-semibold py-1 hover:text-[#B45309] transition-colors cursor-pointer after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 hover:after:w-full after:h-[1.5px] after:bg-[#B45309] after:transition-all after:duration-300"
       >
         Reach Our Legal &amp; Client Desk
       </Link>
-    </div>
+    </motion.div>
   )
 }
 

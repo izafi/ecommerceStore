@@ -19,10 +19,10 @@ const Navbar = ({ cartCount = 0 }) => {
   const [mobileOpen, setMobileOpen] = useState(false)
 
   const linkClass = ({ isActive }) =>
-    `text-xs uppercase tracking-[0.18em] transition-colors ${
+    `relative inline-block py-1 text-xs uppercase tracking-[0.18em] transition-colors cursor-pointer after:content-[''] after:absolute after:bottom-0 after:left-0 after:h-[1.5px] after:transition-all after:duration-300 ${
       isActive
-        ? 'text-[#B45309] font-semibold'
-        : 'text-stone-700 hover:text-[#1C1917]'
+        ? 'text-[#B45309] font-semibold after:w-full after:bg-[#B45309]'
+        : 'text-stone-700 hover:text-[#1C1917] after:w-0 hover:after:w-full after:bg-[#1C1917]'
     }`
 
   return (
@@ -40,7 +40,7 @@ const Navbar = ({ cartCount = 0 }) => {
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-label="Toggle Menu"
-              className="lg:hidden p-1 text-[#1C1917] hover:text-[#B45309]"
+              className="lg:hidden p-1 text-[#1C1917] hover:text-[#B45309] cursor-pointer transition-colors"
             >
               {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -55,7 +55,7 @@ const Navbar = ({ cartCount = 0 }) => {
           </div>
 
           {/* Center: Brand Logo */}
-          <Link to="/" aria-label="Atelier Vera Home">
+          <Link to="/" aria-label="Atelier Vera Home" className="cursor-pointer">
             <Logo />
           </Link>
 
@@ -73,15 +73,15 @@ const Navbar = ({ cartCount = 0 }) => {
               <Link
                 to="/shop"
                 aria-label="Search Bags"
-                className="text-stone-700 hover:text-[#1C1917] transition-colors"
+                className="text-stone-700 hover:text-[#1C1917] hover:scale-110 transition-all cursor-pointer"
               >
                 <Search className="w-4 h-4 stroke-[1.75]" />
               </Link>
 
               <Link
-                to="/cart"
+                to="/add-to-cart"
                 aria-label="Shopping Bag"
-                className="flex items-center gap-1.5 text-stone-800 hover:text-[#B45309] transition-colors"
+                className="flex items-center gap-1.5 text-stone-800 hover:text-[#B45309] hover:scale-105 transition-all cursor-pointer"
               >
                 <ShoppingBag className="w-4 h-4 stroke-[1.75]" />
                 <span className="text-xs font-medium">({cartCount})</span>
@@ -98,7 +98,7 @@ const Navbar = ({ cartCount = 0 }) => {
                 key={item.to}
                 to={item.to}
                 onClick={() => setMobileOpen(false)}
-                className="block text-xs uppercase tracking-[0.2em] text-stone-800 hover:text-[#B45309] py-1"
+                className="relative inline-block text-xs uppercase tracking-[0.2em] text-stone-800 hover:text-[#B45309] py-1 cursor-pointer after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 hover:after:w-full after:h-[1.5px] after:bg-[#B45309] after:transition-all after:duration-300"
               >
                 {item.label}
               </NavLink>

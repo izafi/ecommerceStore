@@ -1,10 +1,20 @@
 import React from 'react'
 import { CheckCircle2 } from 'lucide-react'
+import { motion } from 'framer-motion'
 import StarRating from './StarRating'
 
-const ReviewCard = ({ review }) => {
+const ReviewCard = ({ review, index = 0 }) => {
+  const isEven = index % 2 === 0
+
   return (
-    <article className="bg-white/70 border border-stone-200 p-7 md:p-8 flex flex-col justify-between">
+    <motion.article
+      initial={{ opacity: 0, x: isEven ? -50 : 50 }}
+      whileInView={{ opacity: 1, x: 0 }}
+      viewport={{ once: true, margin: '-40px' }}
+      whileHover={{ y: -4, transition: { duration: 0.2 } }}
+      transition={{ duration: 0.6, delay: 0.05 * (index % 4), ease: [0.16, 1, 0.3, 1] }}
+      className="bg-white/70 border border-stone-200 p-7 md:p-8 flex flex-col justify-between shadow-xs hover:border-stone-400/80 transition-colors"
+    >
       <div>
         <div className="flex items-center justify-between gap-4 mb-4">
           <StarRating rating={review.rating} />
@@ -35,7 +45,7 @@ const ReviewCard = ({ review }) => {
           </span>
         )}
       </div>
-    </article>
+    </motion.article>
   )
 }
 
