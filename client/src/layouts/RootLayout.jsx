@@ -5,9 +5,9 @@ import {Outlet} from 'react-router-dom'
 
 const RootLayout = () => {
   return (
-    <div>
-     <Navbar/>
-     <main>
+    <div className="min-h-screen flex flex-col bg-[#FAF8F5] text-[#1C1917]">
+     <Navbar cartCount={2}/>
+     <main className="grow">
         <Outlet/>
      </main>
      <Footer/>
