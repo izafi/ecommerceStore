@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { Menu, X, Search, ShoppingBag } from 'lucide-react'
 import Logo from './Logo'
+import { smoothScrollToTop } from '../../utils/scroll'
 
 const LEFT_LINKS = [
   { label: 'Home', to: '/' },
@@ -17,6 +18,10 @@ const RIGHT_LINKS = [
 
 const Navbar = ({ cartCount = 0 }) => {
   const [mobileOpen, setMobileOpen] = useState(false)
+
+  const scrollToTop = () => {
+    smoothScrollToTop(500)
+  }
 
   const linkClass = ({ isActive }) =>
     `relative inline-block py-1 text-xs uppercase tracking-[0.18em] transition-colors cursor-pointer after:content-[''] after:absolute after:bottom-0 after:left-0 after:h-[1.5px] after:transition-all after:duration-300 ${
@@ -47,7 +52,7 @@ const Navbar = ({ cartCount = 0 }) => {
 
             <nav className="hidden lg:flex items-center gap-7">
               {LEFT_LINKS.map((item) => (
-                <NavLink key={item.to} to={item.to} className={linkClass}>
+                <NavLink key={item.to} to={item.to} onClick={scrollToTop} className={linkClass}>
                   {item.label}
                 </NavLink>
               ))}
@@ -55,7 +60,7 @@ const Navbar = ({ cartCount = 0 }) => {
           </div>
 
           {/* Center: Brand Logo */}
-          <Link to="/" aria-label="Atelier Vera Home" className="cursor-pointer">
+          <Link to="/" onClick={scrollToTop} aria-label="Atelier Vera Home" className="cursor-pointer">
             <Logo />
           </Link>
 
@@ -63,7 +68,7 @@ const Navbar = ({ cartCount = 0 }) => {
           <div className="flex items-center gap-7">
             <nav className="hidden lg:flex items-center gap-7">
               {RIGHT_LINKS.map((item) => (
-                <NavLink key={item.to} to={item.to} className={linkClass}>
+                <NavLink key={item.to} to={item.to} onClick={scrollToTop} className={linkClass}>
                   {item.label}
                 </NavLink>
               ))}
@@ -72,6 +77,7 @@ const Navbar = ({ cartCount = 0 }) => {
             <div className="flex items-center gap-4 border-l border-stone-200 pl-5">
               <Link
                 to="/shop"
+                onClick={scrollToTop}
                 aria-label="Search Bags"
                 className="text-stone-700 hover:text-[#1C1917] hover:scale-110 transition-all cursor-pointer"
               >
@@ -80,6 +86,7 @@ const Navbar = ({ cartCount = 0 }) => {
 
               <Link
                 to="/add-to-cart"
+                onClick={scrollToTop}
                 aria-label="Shopping Bag"
                 className="flex items-center gap-1.5 text-stone-800 hover:text-[#B45309] hover:scale-105 transition-all cursor-pointer"
               >
@@ -97,7 +104,10 @@ const Navbar = ({ cartCount = 0 }) => {
               <NavLink
                 key={item.to}
                 to={item.to}
-                onClick={() => setMobileOpen(false)}
+                onClick={() => {
+                  setMobileOpen(false)
+                  scrollToTop()
+                }}
                 className="relative inline-block text-xs uppercase tracking-[0.2em] text-stone-800 hover:text-[#B45309] py-1 cursor-pointer after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 hover:after:w-full after:h-[1.5px] after:bg-[#B45309] after:transition-all after:duration-300"
               >
                 {item.label}

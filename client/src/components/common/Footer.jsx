@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, Check } from 'lucide-react'
 import Logo from './Logo'
+import { smoothScrollToTop } from '../../utils/scroll'
 
 const FOOTER_LINKS = [
   {
@@ -33,6 +34,10 @@ const FOOTER_LINKS = [
 const Footer = () => {
   const [email, setEmail] = useState('')
   const [submitted, setSubmitted] = useState(false)
+
+  const scrollToTop = () => {
+    smoothScrollToTop(600)
+  }
 
   const handleSubscribe = (e) => {
     e.preventDefault()
@@ -100,6 +105,7 @@ const Footer = () => {
                     <li key={link.to}>
                       <Link
                         to={link.to}
+                        onClick={scrollToTop}
                         className="relative inline-block text-xs sm:text-sm text-stone-600 hover:text-[#1C1917] transition-colors py-0.5 cursor-pointer after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 hover:after:w-full after:h-[1.5px] after:bg-[#1C1917] after:transition-all after:duration-300"
                       >
                         {link.label}
@@ -118,12 +124,14 @@ const Footer = () => {
           <div className="flex items-center gap-6">
             <Link
               to="/privacy-policy"
+              onClick={scrollToTop}
               className="relative inline-block hover:text-[#1C1917] py-0.5 cursor-pointer after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 hover:after:w-full after:h-[1px] after:bg-[#1C1917] after:transition-all after:duration-300"
             >
               Privacy Policy
             </Link>
             <Link
               to="/terms-conditions"
+              onClick={scrollToTop}
               className="relative inline-block hover:text-[#1C1917] py-0.5 cursor-pointer after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 hover:after:w-full after:h-[1px] after:bg-[#1C1917] after:transition-all after:duration-300"
             >
               Terms &amp; Conditions

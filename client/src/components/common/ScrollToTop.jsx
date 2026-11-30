@@ -1,12 +1,20 @@
 import React, { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { ArrowUp } from 'lucide-react'
+import { smoothScrollToTop } from '../../utils/scroll'
 
 const ScrollToTop = () => {
-  const { pathname, hash } = useLocation()
+  const { pathname, search, hash } = useLocation()
   const [isVisible, setIsVisible] = useState(false)
 
-  // 1. Automatically glide smoothly to the top whenever the route changes
+  // Disable browser's native abrupt scroll restoration so our smooth scroll owns the experience
+  useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual'
+    }
+  }, [])
+
+  // Automatically and smoothly glide to the top whenever the route or query changes
   useEffect(() => {
     if (hash) {
       const element = document.getElementById(hash.replace('#', ''))
@@ -16,14 +24,11 @@ const ScrollToTop = () => {
       }
     }
 
-    window.scrollTo({
-      top: 0,
-      left: 0,
-      behavior: 'smooth',
-    })
-  }, [pathname, hash])
+    // Smoothly scroll to top
+    smoothScrollToTop(600)
+  }, [pathname, search, hash])
 
-  // 2. Show floating button after scrolling down 400px
+  // Show floating button after scrolling down 400px
   useEffect(() => {
     const toggleVisibility = () => {
       setIsVisible(window.scrollY > 400)
@@ -34,10 +39,7 @@ const ScrollToTop = () => {
   }, [])
 
   const scrollToTopManual = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth',
-    })
+    smoothScrollToTop(700)
   }
 
   return (
