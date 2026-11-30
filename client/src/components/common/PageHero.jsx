@@ -4,7 +4,7 @@ import { motion } from 'framer-motion'
 const PageHero = ({ eyebrow, title, subtitle, bgImage }) => {
   return (
     <section
-      className={`relative border-b border-stone-200 min-h-[55vh] md:min-h-[65vh] py-20 flex items-center px-6 overflow-hidden ${
+      className={`relative border-b border-stone-200 min-h-[55vh] md:min-h-screen py-20 flex items-center px-6 overflow-hidden ${
         bgImage ? 'bg-[#1C1917] text-[#FAF8F5]' : 'bg-[#F5F2EB] text-[#1C1917]'
       }`}
     >
@@ -24,7 +24,7 @@ const PageHero = ({ eyebrow, title, subtitle, bgImage }) => {
       )}
 
       {/* Hero Content */}
-      <div className="relative z-10 max-w-4xl mx-auto text-center">
+      <div className="relative z-10 max-w-4xl  mx-auto text-center">
         {eyebrow && (
           <motion.p
             initial={{ opacity: 0, y: -20 }}
