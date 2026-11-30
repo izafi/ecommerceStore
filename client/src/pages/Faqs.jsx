@@ -5,7 +5,6 @@ import PageHero from '../components/common/PageHero'
 import { FAQ_DATA } from '../components/faqs/faqData'
 import FaqCategoryFilter from '../components/faqs/FaqCategoryFilter'
 import FaqItem from '../components/faqs/FaqItem'
-import { smoothScrollToTop } from '../utils/scroll'
 
 // Import the specific visual asset
 import faqsHero from '../assets/images/faqs-hero.webp'
@@ -88,7 +87,6 @@ const Faqs = () => {
             </p>
             <Link
               to="/contact"
-              onClick={() => smoothScrollToTop(600)}
               className="inline-block self-start mt-8 px-7 py-3 bg-[#1C1917] text-[#FAF8F5] text-xs uppercase tracking-[0.2em] hover:bg-[#B45309] hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer"
             >
               Contact Concierge
