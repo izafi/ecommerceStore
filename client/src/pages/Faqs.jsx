@@ -63,7 +63,7 @@ const Faqs = () => {
               transition={{ duration: 0.7 }}
               src={faqsHero} 
               alt="Artisan with natural Italian leather in our atelier showroom" 
-              className="absolute inset-0 w-full h-full object-cover"
+              className="absolute cursor-pointer inset-0 w-full h-full object-cover"
               loading="lazy"
             />
           </motion.div>

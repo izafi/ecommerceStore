@@ -26,7 +26,7 @@ const TermConditions = () => {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true, margin: '-50px' }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-12 border border-stone-200 overflow-hidden shadow-xs relative"
+          className="mb-12 border cursor-pointer border-stone-200 overflow-hidden shadow-xs relative"
         >
           <motion.img 
             whileHover={{ scale: 1.04 }}
@@ -37,7 +37,7 @@ const TermConditions = () => {
           />
         </motion.div>
 
-        <div className="space-y-6">
+        <div className="space-y-6 cursor-pointer">
           {TERMS_CLAUSES.map((clause, index) => (
             <TermsClauseCard key={clause.number} clause={clause} index={index} />
           ))}

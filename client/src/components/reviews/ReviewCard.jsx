@@ -13,10 +13,10 @@ const ReviewCard = ({ review, index = 0 }) => {
       viewport={{ once: true, margin: '-40px' }}
       whileHover={{ y: -4, transition: { duration: 0.2 } }}
       transition={{ duration: 0.6, delay: 0.05 * (index % 4), ease: [0.16, 1, 0.3, 1] }}
-      className="bg-white/70 border border-stone-200 p-7 md:p-8 flex flex-col justify-between shadow-xs hover:border-stone-400/80 transition-colors"
+      className="bg-white/70 border border-stone-200 p-7 md:p-8 flex flex-col justify-between shadow-xs hover:border-stone-400/80 cursor-pointer transition-colors"
     >
       <div>
-        <div className="flex items-center justify-between gap-4 mb-4">
+        <div className="flex items-center justify-between  gap-4 mb-4">
           <StarRating rating={review.rating} />
           <span className="text-xs text-stone-400">{review.date}</span>
         </div>

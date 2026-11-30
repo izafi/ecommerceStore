@@ -51,7 +51,7 @@ const Reviews = () => {
               transition={{ duration: 0.6 }}
               src={reviewsHero} 
               alt="Natural candid photo of the Atelier Vera tote bag in daily use" 
-              className="absolute inset-0 w-full h-full object-cover" 
+              className="absolute inset-0 cursor-pointer w-full h-full object-cover" 
             />
           </motion.div>
 

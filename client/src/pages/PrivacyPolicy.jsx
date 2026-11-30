@@ -36,7 +36,7 @@ const PrivacyPolicy = () => {
                 transition={{ duration: 0.6 }}
                 src={privacyHero} 
                 alt="Personal desk space reflecting on digital privacy" 
-                className="w-full h-56 object-cover"
+                className="w-full cursor-pointer h-56 object-cover"
               />
               <div className="p-4 bg-[#F5F2EB] border-t border-stone-200">
                 <p className="text-[10px] uppercase tracking-[0.2em] text-[#B45309] font-medium">Data Safekeeping</p>
