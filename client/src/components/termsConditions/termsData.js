@@ -15,7 +15,7 @@ export const TERMS_CLAUSES = [
     number: '03',
     title: 'Pricing, Duties & Payment',
     content:
-      'All prices are displayed in USD unless otherwise stated. Full payment is required at checkout before dispatch. International orders outside the EU and US may be subject to local import duties determined by destination customs authorities.',
+      'All prices are displayed in PKR unless otherwise stated. Full payment is required at checkout before dispatch. International orders may be subject to local import duties determined by destination customs authorities.',
   },
   {
     number: '04',

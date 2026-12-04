@@ -1,0 +1,20 @@
+﻿# Dependencies
+node_modules/
+**/node_modules/
+
+# Environment variables
+!.env.example
+
+# Build files
+dist/
+dist-ssr/
+build/
+
+# Logs
+*.log
+logs/
+
+# Editor
+.idea/
+.DS_Store
+config.bat
