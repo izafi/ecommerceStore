@@ -1,8 +1,9 @@
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ShoppingBag, Check } from 'lucide-react'
+import { ShoppingBag, Check, Star } from 'lucide-react'
+import formatCurrency from '../../utils/formatCurrency'
 
-const ProductCard = ({ product, onAddToCart }) => {
+const ProductCard = ({ product, onAddToCart, showDetails = false }) => {
   const [added, setAdded] = useState(false)
 
   const handleQuickAdd = (e) => {
@@ -62,13 +63,39 @@ const ProductCard = ({ product, onAddToCart }) => {
         >
           {product.name}
         </Link>
-        <p className="mt-1 text-sm text-stone-600">
-          {new Intl.NumberFormat('en-US', {
-            style: 'currency',
-            currency: 'USD',
-            maximumFractionDigits: 0,
-          }).format(product.price)}
-        </p>
+
+        {showDetails && (
+          <div className="mt-2 flex items-center gap-2 text-[11px] text-stone-500">
+            <span className="inline-flex items-center gap-1 text-[#B45309]">
+              <Star className="h-3 w-3 fill-[#B45309]" />
+              <span className="font-medium">{product.rating}</span>
+            </span>
+            <span aria-hidden="true">·</span>
+            <span>{product.reviewCount} reviews</span>
+          </div>
+        )}
+
+        {showDetails && (
+          <p className="mt-2 min-h-9 text-xs leading-4 text-stone-500">
+            {product.material}
+          </p>
+        )}
+
+        <div className="mt-3 flex items-end justify-between gap-3 border-t border-stone-100 pt-3">
+          <div>
+            {showDetails && (
+              <p className="mb-1 text-[10px] uppercase tracking-[0.14em] text-stone-400">
+                Colour
+              </p>
+            )}
+            <p className="text-xs text-stone-600">
+              {product.color}
+            </p>
+          </div>
+          <p className="shrink-0 text-sm font-semibold text-[#1C1917]">
+            {formatCurrency(product.price)}
+          </p>
+        </div>
       </div>
     </article>
   )

@@ -29,7 +29,7 @@ const Navbar = ({ cartCount = 0 }) => {
     <header className="sticky top-0 z-40 w-full shadow-2xs">
       {/* Top Announcement Strip */}
       <section className="flex justify-center items-center text-center py-2 px-4 w-full bg-[#1C1917] text-[#FAF8F5] text-[11px] uppercase tracking-[0.2em]">
-        Complimentary Express Worldwide Shipping on Orders Over $350
+        Complimentary Express Worldwide Shipping on Orders Over PKR 35,000
       </section>
 
       {/* Bottom Main Navigation */}

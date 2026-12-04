@@ -11,7 +11,7 @@ export const FAQ_DATA = [
     category: 'Orders & Shipping',
     question: 'Do you offer complimentary shipping?',
     answer:
-      'Yes, all orders over $350 include complimentary express insured shipping with signature upon delivery.',
+      'Yes, all orders over PKR 35,000 include complimentary express insured shipping with signature upon delivery.',
   },
   {
     id: 3,
