@@ -1,8 +1,12 @@
 {
   "dependencies": {
+<<<<<<< HEAD
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
     "mongoose": "^9.13.2",
+=======
+    "express": "^5.3.0",
+>>>>>>> ac5d5c3e24bdd17f0a7fb66672b0edfad065c160
     "mongosh": "^2.14.3",
     "nodemon": "^3.1.14"
   },
@@ -10,11 +14,16 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
+<<<<<<< HEAD
   
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
      "start": "node server.js",
     "dev": "nodemon server.js"
+=======
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+>>>>>>> ac5d5c3e24bdd17f0a7fb66672b0edfad065c160
   },
   "keywords": [],
   "author": "",
